@@ -77,8 +77,9 @@
     h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -0.02em; }
     .lead { margin: 0; color: var(--muted); max-width: 780px; font-size: 15px; }
 
-    .main { padding: 28px 20px 44px; display: grid; gap: 28px; }
+    .main { padding: 28px 20px 44px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .sec {
+      min-width: 0; max-width: 100%;
       background: var(--bg-panel); border: 1px solid var(--line);
       border-radius: 10px; padding: 22px; box-shadow: 0 14px 36px rgba(0,0,0,.28);
     }
@@ -95,7 +96,7 @@
     }
     .fld input:focus, .fld select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 
-    .tscroll { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
+    .tscroll { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13.5px; }
     th, td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
     th { background: #0a172d; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
@@ -109,7 +110,8 @@
     .tag.ok { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; border-color: rgba(52, 211, 153, 0.35); }
     .tag.warn { background: rgba(251, 191, 36, 0.14); color: #fde68a; border-color: rgba(251, 191, 36, 0.35); }
 
-    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+    .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+    .calc-grid > *, .calc-form > *, .kpi-grid > * { min-width: 0; }
     .calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
     .calc-form .full { grid-column: 1 / -1; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -130,8 +132,10 @@
       .calc-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .filters, .calc-form, .kpi-grid { grid-template-columns: 1fr; }
+      .main { padding: 18px 12px 32px; gap: 18px; }
+      .filters, .calc-form, .kpi-grid { grid-template-columns: minmax(0, 1fr); }
       .sec { padding: 16px 14px; }
+      .fld input, .fld select { font-size: 16px; min-height: 44px; }
     }
   </style>
 </head>
