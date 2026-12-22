@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board-Level EMI/RFI Shield DFM Tooling &amp; EIA-481 Calculator</title>
+  <meta name="description" content="Open engineering reference tool for board-level EMI/RFI shield alloy filtering and EIA-481 carrier tape pieces-per-reel calculations.">
+  <link rel="canonical" href="https://szsyezhixing.github.io/board-level-emi-shield-dfm/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Board-Level EMI/RFI Shield DFM Tooling &amp; EIA-481 Calculator">
+  <meta property="og:description" content="Filter C7521, C77000, SPTE, and SUS304/301 shielding alloys and compute EIA-481 tape width, cavity pitch, and reel counts.">
+  <meta property="og:url" content="https://szsyezhixing.github.io/board-level-emi-shield-dfm/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Board-Level EMI/RFI Shield DFM & EIA-481 Calculator",
+        "url": "https://szsyezhixing.github.io/board-level-emi-shield-dfm/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "maintainer": {
+          "@type": "Organization",
+          "name": "Shenzhen Yezhixing Technology Co., Ltd.",
+          "sameAs": [
+            "https://www.youtube.com/@szsyezhixing",
+            "https://www.instagram.com/szsyezhixing/"
+          ]
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "Board-Level EMI/RFI Shielding Alloy Engineering Dataset",
+        "url": "https://github.com/szsyezhixing/board-level-emi-shield-dfm/blob/main/data/emi-shield-alloys.json",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #071120;
+      --bg-panel: #0d1b33;
+      --bg-card: #112240;
+      --bg-input: #081427;
+      --line: #1f365c;
+      --line-soft: #172b4d;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hdr {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #0b1830 0%, #071120 100%);
+      padding: 20px 20px 24px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hdr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .badge {
+      display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700;
+      color: var(--accent); background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 4px; padding: 4px 10px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; font-weight: 600; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { margin: 0; color: var(--muted); max-width: 780px; font-size: 15px; }
+
+    .main { padding: 28px 20px 44px; display: grid; gap: 28px; }
+    .sec {
+      background: var(--bg-panel); border: 1px solid var(--line);
+      border-radius: 10px; padding: 22px; box-shadow: 0 14px 36px rgba(0,0,0,.28);
+    }
+    .sec-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+    .sec-hd h2 { margin: 0; font-size: 20px; }
+    .sec-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .fld label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 5px; }
+    .fld input, .fld select {
+      width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 6px;
+      background: var(--bg-input); border: 1px solid var(--line); color: var(--ink);
+      font-family: inherit; font-size: 14px;
+    }
+    .fld input:focus, .fld select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+    .tscroll { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13.5px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+    th { background: #0a172d; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: 0; }
+    .mono { font-family: var(--mono); font-size: 12.5px; }
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11.5px; font-weight: 600;
+      background: rgba(56, 189, 248, 0.12); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.25);
+      margin: 0 4px 4px 0; white-space: nowrap;
+    }
+    .tag.ok { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; border-color: rgba(52, 211, 153, 0.35); }
+    .tag.warn { background: rgba(251, 191, 36, 0.14); color: #fde68a; border-color: rgba(251, 191, 36, 0.35); }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+    .calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .calc-form .full { grid-column: 1 / -1; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+    .kpi-lbl { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; margin-bottom: 4px; }
+    .kpi-val { font-family: var(--mono); font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; color: var(--accent); }
+    .kpi-note { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .formula-note {
+      margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+      background: #081427; border: 1px solid var(--line-soft); font-size: 13px; color: var(--muted);
+    }
+
+    .ftr { border-top: 1px solid var(--line); padding: 22px 20px 36px; font-size: 13px; color: var(--muted); }
+    .ftr-in { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .filters { grid-template-columns: 1fr 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .filters, .calc-form, .kpi-grid { grid-template-columns: 1fr; }
+      .sec { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap">
+      <div class="hdr-top">
+        <span class="badge">OPEN HARDWARE DFM · MIT / CC-BY-4.0</span>
+        <nav class="nav-links" aria-label="Repository documentation">
+          <a href="https://github.com/szsyezhixing/board-level-emi-shield-dfm" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a href="https://github.com/szsyezhixing/board-level-emi-shield-dfm/blob/main/docs/alloy-comparison-c7521-spte-sus304.md" target="_blank" rel="noopener noreferrer">Alloy Guide</a>
+          <a href="https://github.com/szsyezhixing/board-level-emi-shield-dfm/blob/main/docs/smt-coplanarity-and-reflow-dfm.md" target="_blank" rel="noopener noreferrer">Reflow DFM</a>
+          <a href="https://github.com/szsyezhixing/board-level-emi-shield-dfm/blob/main/docs/eia481-tape-and-reel-specs.md" target="_blank" rel="noopener noreferrer">EIA-481 Specs</a>
+          <a href="https://github.com/szsyezhixing/board-level-emi-shield-dfm/blob/main/data/emi-shield-alloys.json" target="_blank" rel="noopener noreferrer">JSON Data</a>
+        </nav>
+      </div>
+      <h1>Board-Level EMI/RFI Shield DFM &amp; EIA-481 Tooling</h1>
+      <p class="lead">Static reference calculator for EMI shield alloy screening and EIA-481 carrier tape reel capacity planning.</p>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="sec" aria-labelledby="alloy-heading">
+      <div class="sec-hd">
+        <h2 id="alloy-heading">1. EMI Shield Alloy Quick-Filter Matrix</h2>
+        <span class="mono" id="alloy-count">6 alloys shown</span>
+      </div>
+      <p class="sec-sub">Filter board-level stamping metals by coupling band, bare solderability, and shield architecture.</p>
+
+      <div class="filters">
+        <div class="fld">
+          <label for="f-freq">Target Frequency Band</label>
+          <select id="f-freq">
+            <option value="all">All Frequencies</option>
+            <option value="low">Low-Freq H-Field (&lt; 50 MHz)</option>
+            <option value="mid">Mid-Band RF (50 MHz – 10 GHz)</option>
+            <option value="mmwave">mmWave / Radar (10 – 77 GHz)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="f-solder">Reflow Solderability</label>
+          <select id="f-solder">
+            <option value="all">All Surface States</option>
+            <option value="bare">Bare Solderable (No Plate)</option>
+            <option value="plated">Plating Required (Ni+Sn / Au)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="f-arch">Shield Architecture</label>
+          <select id="f-arch">
+            <option value="all">All Architectures</option>
+            <option value="1-Piece Can">1-Piece Drawn / Folded Can</option>
+            <option value="2-Piece Frame">2-Piece Frame</option>
+            <option value="2-Piece Lid">2-Piece Snap Lid</option>
+            <option value="SMT Ground Clip">SMT Ground Clip</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="f-q">Keyword Search</label>
+          <input id="f-q" type="search" placeholder="e.g. C7521, SPTE, SUS301, 9227">
+        </div>
+      </div>
+
+      <div class="tscroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Alloy &amp; Standard</th>
+              <th>% IACS / &mu;r</th>
+              <th>Strength / CTE</th>
+              <th>Reflow &amp; Finish</th>
+              <th>ISO 9227 / Salt Spray</th>
+              <th>Band &amp; Form</th>
+            </tr>
+          </thead>
+          <tbody id="alloy-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="calc-heading">
+      <div class="sec-hd">
+        <h2 id="calc-heading">2. EIA-481 Carrier Tape &amp; Reel Capacity Calculator</h2>
+        <span class="badge">EIA-481-D</span>
+      </div>
+      <p class="sec-sub">Estimate tape width, 4 mm cavity pitch, pieces per reel, and total reels needed for SMT production lots.</p>
+
+      <div class="calc-grid">
+        <form class="calc-form" id="reel-form" onsubmit="return false;">
+          <div class="fld">
+            <label for="c-len">Shield Length L (mm)</label>
+            <input id="c-len" type="number" min="3" max="90" step="0.1" value="22.0">
+          </div>
+          <div class="fld">
+            <label for="c-wid">Shield Width W (mm)</label>
+            <input id="c-wid" type="number" min="3" max="70" step="0.1" value="18.0">
+          </div>
+          <div class="fld">
+            <label for="c-hgt">Shield Height H (mm)</label>
+            <input id="c-hgt" type="number" min="0.8" max="15" step="0.1" value="3.2">
+          </div>
+          <div class="fld">
+            <label for="c-gap">Pocket Wall Gap (mm)</label>
+            <input id="c-gap" type="number" min="0.15" max="1.0" step="0.05" value="0.30">
+          </div>
+          <div class="fld">
+            <label for="c-reel">Reel Outer Diameter</label>
+            <select id="c-reel">
+              <option value="330" selected>330 mm (13 inch)</option>
+              <option value="380">380 mm (15 inch)</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="c-core">Hub Core Diameter</label>
+            <select id="c-core">
+              <option value="100" selected>100 mm Standard Hub</option>
+              <option value="150">150 mm Deep-Pocket Hub</option>
+              <option value="80">80 mm Small Core</option>
+            </select>
+          </div>
+          <div class="fld full">
+            <label for="c-qty">Target Order Quantity (pcs)</label>
+            <input id="c-qty" type="number" min="100" max="50000000" step="100" value="25000">
+          </div>
+        </form>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-lbl">EIA-481 Tape Width &amp; Pitch</div>
+              <div class="kpi-val" id="out-width">32 mm / P1 24 mm</div>
+              <div class="kpi-note" id="out-pocket">Pocket A0×B0×K0: 18.6 × 22.6 × 3.5 mm</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Estimated Capacity per Reel</div>
+              <div class="kpi-val" id="out-pcs-reel">— pcs</div>
+              <div class="kpi-note" id="out-length">Usable pocket length: — m / reel</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Total Reels Required</div>
+              <div class="kpi-val" id="out-reels">— reels</div>
+              <div class="kpi-note" id="out-rem">Remainder on final reel: — pcs</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Nozzle Flat Land &amp; Leader</div>
+              <div class="kpi-val" id="out-nozzle">Ø 5.0 mm flat</div>
+              <div class="kpi-note" id="out-leader">Leader ≥ 400 mm + Trailer ≥ 160 mm</div>
+            </div>
+          </div>
+
+          <div class="formula-note">
+            <strong>Calculation Basis:</strong> Carrier tape width selects the minimum standard EIA-481 width with pocket clearance margin. Cavity pitch <code>P1</code> snaps upward to <code>4 mm</code> sprocket steps. Spiral winding area uses <code>0.88</code> packing factor over pocket height <code>K0 + 0.55 mm</code> radial stack thickness, minus <code>560 mm</code> combined leader/trailer allowance.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr-in">
+      <span>Maintained by Shenzhen Yezhixing Technology Co., Ltd. · Code: MIT · Data/Docs: CC-BY-4.0</span>
+      <span>
+        <a href="https://www.youtube.com/@szsyezhixing" target="_blank" rel="noopener noreferrer">YouTube (@szsyezhixing)</a> ·
+        <a href="https://www.instagram.com/szsyezhixing/" target="_blank" rel="noopener noreferrer">Instagram (@szsyezhixing)</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ALLOYS = [
+        {
+          alloy_id: 'C7521',
+          name: 'C7521 Nickel Silver (1/2H)',
+          standard: 'JIS H 3110 · 64Cu-18Ni-18Zn',
+          iacs: '6.0–7.5%',
+          ur: '~1.0',
+          mpa: '410–510 MPa',
+          cte: '16.2 ppm/°C',
+          bare_solderable: true,
+          finish: 'Bare bright reflowable',
+          salt_spray: 'Cut edges resist red rust >= 72 h bare',
+          freq_groups: ['mid', 'mmwave'],
+          freq_band: '50 MHz – 77 GHz',
+          architectures: ['1-Piece Can', '2-Piece Frame', '2-Piece Lid'],
+          notes: 'High ductility for tight 90-degree bends and multi-cavity draws.'
+        },
+        {
+          alloy_id: 'C77000',
+          name: 'C77000 / C7701 Nickel Silver (H)',
+          standard: 'ASTM B122 / JIS H 3110 · 55Cu-18Ni-27Zn',
+          iacs: '5.5–6.5%',
+          ur: '~1.0',
+          mpa: '540–680 MPa',
+          cte: '16.4 ppm/°C',
+          bare_solderable: true,
+          finish: 'Bare bright (active flux)',
+          salt_spray: 'Cut edges resist red rust >= 72 h; slight tarnish',
+          freq_groups: ['mid', 'mmwave'],
+          freq_band: '50 MHz – 77 GHz',
+          architectures: ['2-Piece Lid', '2-Piece Frame'],
+          notes: 'Higher zinc yield strength locks snap-on shield lids.'
+        },
+        {
+          alloy_id: 'SPTE',
+          name: 'SPTE Electrolytic Tinplate (T2.5/T3)',
+          standard: 'EN 10202 · Low-C Steel + Sn',
+          iacs: '12–15%',
+          ur: '200–500',
+          mpa: '320–440 MPa',
+          cte: '11.5 ppm/°C',
+          bare_solderable: true,
+          finish: 'Matte or reflowed Sn faces',
+          salt_spray: 'Unplated cut edges oxidize < 24 h bare',
+          freq_groups: ['low', 'mid'],
+          freq_band: '10 kHz – 1 GHz',
+          architectures: ['1-Piece Can'],
+          notes: 'Ferromagnetic core absorbs low-frequency H-fields.'
+        },
+        {
+          alloy_id: 'SUS304',
+          name: 'SUS304 Stainless Steel (1/4H)',
+          standard: 'JIS G 4305 / EN 1.4301',
+          iacs: '2.3–2.5%',
+          ur: '~1.02',
+          mpa: '520–750 MPa',
+          cte: '17.3 ppm/°C',
+          bare_solderable: false,
+          finish: 'Full Ni strike + matte Sn required',
+          salt_spray: 'Full Ni/Sn or passivated >= 96 h no red rust',
+          freq_groups: ['mid', 'mmwave'],
+          freq_band: '100 MHz – 40 GHz',
+          architectures: ['1-Piece Can', '2-Piece Frame'],
+          notes: 'High rigidity for deep-drawn automotive and ECU cans.'
+        },
+        {
+          alloy_id: 'SUS301',
+          name: 'SUS301 Spring Stainless (3/4H–H)',
+          standard: 'JIS G 4313 / EN 1.4310',
+          iacs: '2.2–2.4%',
+          ur: '1.02–1.20',
+          mpa: '930–1350 MPa',
+          cte: '17.0 ppm/°C',
+          bare_solderable: false,
+          finish: 'Selective Ni+Sn feet / full plate',
+          salt_spray: 'Passivated >= 96 h; foot plate varies by thickness',
+          freq_groups: ['mid', 'mmwave'],
+          freq_band: '100 MHz – 77 GHz',
+          architectures: ['SMT Ground Clip', '2-Piece Lid'],
+          notes: 'Sustains spring retention after peak 260°C reflow.'
+        },
+        {
+          alloy_id: 'C17200_C5191',
+          name: 'C17200 BeCu / C5191 Phos Bronze',
+          standard: 'ASTM B194 / JIS H 3110',
+          iacs: '14–25%',
+          ur: '~1.0',
+          mpa: '600–1300 MPa',
+          cte: '17.8 ppm/°C',
+          bare_solderable: false,
+          finish: 'Ni+Au or Ni+Matte Sn plate',
+          salt_spray: 'Plated Ni/Au or Ni/Sn >= 72–96 h',
+          freq_groups: ['mid', 'mmwave'],
+          freq_band: '50 MHz – 77 GHz',
+          architectures: ['SMT Ground Clip'],
+          notes: 'Low contact resistance for high-cycle spring fingers.'
+        }
+      ];
+
+      var tbody = document.getElementById('alloy-tbody');
+      var countEl = document.getElementById('alloy-count');
+      var fFreq = document.getElementById('f-freq');
+      var fSolder = document.getElementById('f-solder');
+      var fArch = document.getElementById('f-arch');
+      var fQ = document.getElementById('f-q');
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function renderAlloys() {
+        var freq = fFreq.value;
+        var sol = fSolder.value;
+        var arch = fArch.value;
+        var q = fQ.value.trim().toLowerCase();
+        var shown = ALLOYS.filter(function (a) {
+          if (freq !== 'all' && a.freq_groups.indexOf(freq) === -1) return false;
+          if (sol === 'bare' && !a.bare_solderable) return false;
+          if (sol === 'plated' && a.bare_solderable) return false;
+          if (arch !== 'all' && a.architectures.indexOf(arch) === -1) return false;
+          if (q) {
+            var blob = [a.name, a.standard, a.finish, a.salt_spray, a.freq_band, a.notes, a.architectures.join(' ')].join(' ').toLowerCase();
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = shown.length + (shown.length === 1 ? ' alloy shown' : ' alloys shown');
+        if (!shown.length) {
+          tbody.innerHTML = '<tr><td colspan="6">No matching alloys for current filter combination.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = shown.map(function (a) {
+          var solTag = a.bare_solderable ? '<span class="tag ok">Bare Solderable</span>' : '<span class="tag warn">Plated Required</span>';
+          var archTags = a.architectures.map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('');
+          return '<tr>' +
+            '<td><strong>' + esc(a.name) + '</strong><br><span class="mono">' + esc(a.standard) + '</span></td>' +
+            '<td class="mono">' + esc(a.iacs) + '<br>&mu;r: ' + esc(a.ur) + '</td>' +
+            '<td class="mono">' + esc(a.mpa) + '<br>CTE ' + esc(a.cte) + '</td>' +
+            '<td>' + solTag + '<br>' + esc(a.finish) + '</td>' +
+            '<td>' + esc(a.salt_spray) + '</td>' +
+            '<td><span class="mono">' + esc(a.freq_band) + '</span><br>' + archTags + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      [fFreq, fSolder, fArch].forEach(function (el) { el.addEventListener('change', renderAlloys); });
+      fQ.addEventListener('input', renderAlloys);
+      renderAlloys();
+
+      var cLen = document.getElementById('c-len');
+      var cWid = document.getElementById('c-wid');
+      var cHgt = document.getElementById('c-hgt');
+      var cGap = document.getElementById('c-gap');
+      var cReel = document.getElementById('c-reel');
+      var cCore = document.getElementById('c-core');
+      var cQty = document.getElementById('c-qty');
+
+      var outWidth = document.getElementById('out-width');
+      var outPocket = document.getElementById('out-pocket');
+      var outPcsReel = document.getElementById('out-pcs-reel');
+      var outLength = document.getElementById('out-length');
+      var outReels = document.getElementById('out-reels');
+      var outRem = document.getElementById('out-rem');
+      var outNozzle = document.getElementById('out-nozzle');
+      var outLeader = document.getElementById('out-leader');
+
+      var TAPE_WIDTHS = [
+        { w: 16, maxB0: 11.2, rows: 'Single-row sprocket' },
+        { w: 24, maxB0: 18.2, rows: 'Single-row sprocket' },
+        { w: 32, maxB0: 25.0, rows: 'Single-row / opt. double' },
+        { w: 44, maxB0: 36.2, rows: 'Double-row sprocket' },
+        { w: 56, maxB0: 48.2, rows: 'Double-row sprocket' },
+        { w: 72, maxB0: 64.2, rows: 'Double-row sprocket' },
+        { w: 88, maxB0: 80.2, rows: 'Double-row sprocket' }
+      ];
+
+      function updateCalc() {
+        var L = Math.max(2, parseFloat(cLen.value) || 22);
+        var W = Math.max(2, parseFloat(cWid.value) || 18);
+        var H = Math.max(0.5, parseFloat(cHgt.value) || 3.2);
+        var gap = Math.max(0.1, parseFloat(cGap.value) || 0.30);
+        var dOut = parseFloat(cReel.value) || 330;
+        var dCore = parseFloat(cCore.value) || 100;
+        var qty = Math.max(1, Math.round(parseFloat(cQty.value) || 25000));
+
+        // Orient shorter side along tape advance P1 when possible to minimize tape pitch
+        var dimAdv = Math.min(L, W);
+        var dimCross = Math.max(L, W);
+        var a0 = dimAdv + 2 * gap;
+        var b0 = dimCross + 2 * gap;
+        var k0 = H + 0.25;
+
+        // P1 must leave at least ~3.0 mm bridge web between pockets and snap to 4 mm EIA-481 steps
+        var minP1 = a0 + 3.0;
+        var p1 = Math.max(8, Math.ceil(minP1 / 4) * 4);
+
+        // Select narrowest compliant EIA-481 width, or re-orient if cross dimension exceeds 80 mm
+        var tape = TAPE_WIDTHS.find(function (t) { return b0 <= t.maxB0; });
+        if (!tape) {
+          // Try rotating 90 deg if long edge fits better along advance
+          a0 = dimCross + 2 * gap;
+          b0 = dimAdv + 2 * gap;
+          p1 = Math.max(8, Math.ceil((a0 + 3.0) / 4) * 4);
+          tape = TAPE_WIDTHS.find(function (t) { return b0 <= t.maxB0; }) || TAPE_WIDTHS[TAPE_WIDTHS.length - 1];
+        }
+
+        // Radial thickness stack per wrap = K0 + carrier material + cover clearance (~0.55 mm)
+        var stackStep = k0 + 0.55;
+        var annulusArea = (Math.PI / 4) * (dOut * dOut - dCore * dCore) * 0.88;
+        var totalTapeMm = annulusArea / stackStep;
+        var usableMm = Math.max(0, totalTapeMm - 560);
+        var pcsPerReel = Math.max(10, Math.floor(usableMm / p1));
+        var usableMeters = (pcsPerReel * p1) / 1000;
+
+        var totalReels = Math.ceil(qty / pcsPerReel);
+        var rem = qty % pcsPerReel;
+        var emptyLeadTrail = Math.ceil(400 / p1) + Math.ceil(160 / p1);
+
+        var maxSide = Math.max(L, W);
+        var nozzle = maxSide < 15 ? 'Ø 3.5 mm flat' : (maxSide <= 30 ? 'Ø 5.0 mm flat' : 'Ø 6.5 mm flat');
+
+        outWidth.textContent = tape.w + ' mm / P1 ' + p1 + ' mm';
+        outPocket.textContent = 'Pocket A0×B0×K0: ' + a0.toFixed(1) + ' × ' + b0.toFixed(1) + ' × ' + k0.toFixed(1) + ' mm (' + tape.rows + ')';
+        outPcsReel.textContent = pcsPerReel.toLocaleString() + ' pcs';
+        outLength.textContent = 'Usable pockets: ' + usableMeters.toFixed(1) + ' m / reel (approx. ' + (totalTapeMm / 1000).toFixed(1) + ' m total)';
+        outReels.textContent = totalReels.toLocaleString() + (totalReels === 1 ? ' reel' : ' reels');
+        outRem.textContent = (rem === 0 ? 'Exact full reels (0 remainder)' : 'Last reel holds ' + rem.toLocaleString() + ' pcs') + ' · Total tape: ' + ((totalReels * totalTapeMm) / 1000).toFixed(1) + ' m';
+        outNozzle.textContent = nozzle;
+        outLeader.textContent = 'Leader ≥ 400 mm + Trailer ≥ 160 mm (~' + emptyLeadTrail + ' empty pockets/reel)';
+      }
+
+      [cLen, cWid, cHgt, cGap, cReel, cCore, cQty].forEach(function (el) {
+        el.addEventListener('input', updateCalc);
+        el.addEventListener('change', updateCalc);
+      });
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
