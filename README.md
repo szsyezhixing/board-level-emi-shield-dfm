@@ -38,7 +38,8 @@ This repository serves hardware design engineers, EMC test leads, and SMT manufa
 
 ---
 
-Maintained by Shenzhen Yezhixing Technology Co., Ltd.
+Maintained by [Shenzhen Yezhixing Technology Co., Ltd.](https://szsyezhixing.com/)
 
+- Official Website: [szsyezhixing.com](https://szsyezhixing.com/)
 - YouTube: [@szsyezhixing](https://www.youtube.com/@szsyezhixing)
 - Instagram: [@szsyezhixing](https://www.instagram.com/szsyezhixing/)
