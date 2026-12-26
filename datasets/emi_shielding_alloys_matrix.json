@@ -1,0 +1,80 @@
+[
+  {
+    "alloy_grade": "Nickel Silver C7521",
+    "standard_designation": "JIS H 3110 C7521 (CuNi18Zn20)",
+    "composition_summary": "~64Cu-18Ni-18Zn",
+    "strip_gauge_mm": "0.10-0.40",
+    "conductivity_iacs_pct": "5.5-6.0",
+    "relative_permeability_ur": "1.0",
+    "emi_shielding_focus_db": "55-75 dB (100 MHz-10 GHz)",
+    "sac305_reflow_245_255c_solderability": "Excellent unplated direct wetting",
+    "salt_spray_astm_b117_h": "48-96 h zero red rust",
+    "smt_packaging_format": "EIA-481 tape and reel / vacuum bag",
+    "canonical_source_url": "https://szsyezhixing.com/c7521-nickel-silver-vs-spte-tinplate-emi-shielding/"
+  },
+  {
+    "alloy_grade": "Nickel Silver C7701 / C77000",
+    "standard_designation": "JIS H 3110 C7701 / ASTM B122 C77000",
+    "composition_summary": "~55Cu-18Ni-27Zn",
+    "strip_gauge_mm": "0.10-0.30",
+    "conductivity_iacs_pct": "5.5-6.0",
+    "relative_permeability_ur": "1.0",
+    "emi_shielding_focus_db": "55-75 dB (100 MHz-10 GHz)",
+    "sac305_reflow_245_255c_solderability": "Excellent unplated direct wetting for snap lids",
+    "salt_spray_astm_b117_h": "48-96 h zero red rust",
+    "smt_packaging_format": "EIA-481 tape and reel / ESD tray",
+    "canonical_source_url": "https://szsyezhixing.com/c7521-nickel-silver-vs-spte-tinplate-emi-shielding/"
+  },
+  {
+    "alloy_grade": "Electrolytic Tinplate SPTE",
+    "standard_designation": "SPTE T2.5 / T3 Sn2.8",
+    "composition_summary": "Low-carbon steel + 2.8/2.8 g/m2 Sn",
+    "strip_gauge_mm": "0.12-0.35",
+    "conductivity_iacs_pct": "12.0-15.0",
+    "relative_permeability_ur": "200-1000",
+    "emi_shielding_focus_db": "Low-freq H-field shunting (<50 MHz) + RF",
+    "sac305_reflow_245_255c_solderability": "Superior immediate wetting",
+    "salt_spray_astm_b117_h": "Poor unsealed cut edges (<24 h humid); nitrogen vacuum + 4A desiccant",
+    "smt_packaging_format": "EIA-481 tape and reel + N2 vacuum + 4A desiccant",
+    "canonical_source_url": "https://szsyezhixing.com/c7521-nickel-silver-vs-spte-tinplate-emi-shielding/"
+  },
+  {
+    "alloy_grade": "Stainless Steel SUS301 / SUS304",
+    "standard_designation": "JIS G 4313 Spring Strip",
+    "composition_summary": "17Cr-7Ni / 18Cr-8Ni",
+    "strip_gauge_mm": "0.10-0.30",
+    "conductivity_iacs_pct": "2.5",
+    "relative_permeability_ur": "1.02-1.15",
+    "emi_shielding_focus_db": "45-65 dB (high mechanical retention)",
+    "sac305_reflow_245_255c_solderability": "Requires 1.2 um Ni strike + 3.0 um matte Sn plating",
+    "salt_spray_astm_b117_h": ">96 h with full edge Sn coverage",
+    "smt_packaging_format": "EIA-481 tape and reel / ESD tray",
+    "canonical_source_url": "https://szsyezhixing.com/c7521-nickel-silver-vs-spte-tinplate-emi-shielding/"
+  },
+  {
+    "alloy_grade": "Phosphor Bronze C5191",
+    "standard_designation": "JIS H 3110 / ASTM B103 C5191",
+    "composition_summary": "CuSn6P",
+    "strip_gauge_mm": "0.10-0.30",
+    "conductivity_iacs_pct": "14.0-15.0",
+    "relative_permeability_ur": "1.0",
+    "emi_shielding_focus_db": "55-70 dB",
+    "sac305_reflow_245_255c_solderability": "Very good with bright/matte tin plating",
+    "salt_spray_astm_b117_h": ">72 h tin-plated",
+    "smt_packaging_format": "Tape and reel for snap-lid springs",
+    "canonical_source_url": "https://szsyezhixing.com/materials/"
+  },
+  {
+    "alloy_grade": "Beryllium Copper C17200",
+    "standard_designation": "ASTM B194 C17200",
+    "composition_summary": "CuBe2 age hardened",
+    "strip_gauge_mm": "0.08-0.25",
+    "conductivity_iacs_pct": "22.0",
+    "relative_permeability_ur": "1.0",
+    "emi_shielding_focus_db": "High-cycle RF clips and fingerstock",
+    "sac305_reflow_245_255c_solderability": "Selective Au / Ni / Sn plating",
+    "salt_spray_astm_b117_h": ">96 h gold/nickel plated",
+    "smt_packaging_format": "Precision tray / strip reel",
+    "canonical_source_url": "https://szsyezhixing.com/materials/"
+  }
+]
