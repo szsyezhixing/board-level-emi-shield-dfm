@@ -1,0 +1,19 @@
+{
+  "title": "Board-Level EMI/RFI Shielding Alloys, Coplanarity & RF Module Specs",
+  "id": "szsyezhixing/board-level-emi-shielding-engineering-specs",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "subtitle": "Progressive stamping coplanarity (<=0.05 mm), C7521/SPTE/C2680/SUS304 alloys & EIA-481 specs",
+  "description": "Machine-readable board-level EMI/RFI shielding engineering dataset compiled from progressive stamping audits and SMT reflow coplanarity measurements. Covers alloy metallurgy (C7521, C7701, SPTE, C2680, SUS301, SUS304, C1100, Mu-Metal, Al5052), standard shield envelopes, EIA-481 carrier tape tolerances, and RF SoC/module matching tables. Canonical reference: https://szsyezhixing.com/materials/ and https://szsyezhixing.com/datasheets/tolerance-coplanarity-standard/.",
+  "keywords": [
+    "emi-shielding",
+    "pcb-design",
+    "smt",
+    "metallurgy",
+    "eia-481",
+    "electronics-manufacturing"
+  ]
+}
