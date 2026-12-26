@@ -1,0 +1,112 @@
+[
+  {
+    "parameter_id": "TOL-01",
+    "category": "Stamping",
+    "engineering_parameter": "General progressive stamping tolerance",
+    "standard_ems_spec": "+-0.10 mm",
+    "automotive_precision_spec": "Critical features per DFM print",
+    "verification_method": "2.5D Optical CMM",
+    "referenced_standard": "ISO 2768-f",
+    "canonical_source_url": "https://szsyezhixing.com/datasheets/tolerance-coplanarity-standard/"
+  },
+  {
+    "parameter_id": "TOL-02",
+    "category": "Coplanarity",
+    "engineering_parameter": "Unweighted SMT solder-foot coplanarity",
+    "standard_ems_spec": "<=0.05 mm",
+    "automotive_precision_spec": "<=0.03 mm (77 GHz ADAS / BGA)",
+    "verification_method": "00-grade granite + CCD optical sorting",
+    "referenced_standard": "IPC-A-610 / IATF 16949",
+    "canonical_source_url": "https://szsyezhixing.com/coplanarity-control-smt-reflow-yield-emi-shielding/"
+  },
+  {
+    "parameter_id": "TOL-03",
+    "category": "Shearing",
+    "engineering_parameter": "Cut-edge burr height",
+    "standard_ems_spec": "<=0.02 mm",
+    "automotive_precision_spec": "<=0.01 mm de-burred",
+    "verification_method": "200x metallurgical microscope",
+    "referenced_standard": "ISO 2768-f",
+    "canonical_source_url": "https://szsyezhixing.com/coplanarity-control-smt-reflow-yield-emi-shielding/"
+  },
+  {
+    "parameter_id": "TOL-04",
+    "category": "Forming",
+    "engineering_parameter": "Internal bend radius R to thickness t",
+    "standard_ems_spec": "R >= 0.5t (target 0.75t)",
+    "automotive_precision_spec": "Uniform perimeter + divider R/t",
+    "verification_method": "Optical profile projector",
+    "referenced_standard": "IPC-7351B DFM",
+    "canonical_source_url": "https://szsyezhixing.com/coplanarity-control-smt-reflow-yield-emi-shielding/"
+  },
+  {
+    "parameter_id": "TOL-05",
+    "category": "Forming",
+    "engineering_parameter": "Bend allowance K-factor database",
+    "standard_ems_spec": "0.38t - 0.42t",
+    "automotive_precision_spec": "Synchronized laser NPI vs progressive die",
+    "verification_method": "2.5D CMM first-article check",
+    "referenced_standard": "IPC-7351B",
+    "canonical_source_url": "https://szsyezhixing.com/rapid-laser-etching-prototypes-to-progressive-die-emi-shields/"
+  },
+  {
+    "parameter_id": "TOL-06",
+    "category": "Forming",
+    "engineering_parameter": "Corner stress relief slot width",
+    "standard_ems_spec": "0.35 - 0.50 mm",
+    "automotive_precision_spec": "45-deg or U-shaped relief at 90-deg folds",
+    "verification_method": "2.5D CMM inspection",
+    "referenced_standard": "IPC-7351B",
+    "canonical_source_url": "https://szsyezhixing.com/coplanarity-control-smt-reflow-yield-emi-shielding/"
+  },
+  {
+    "parameter_id": "TOL-07",
+    "category": "SMT Pickup",
+    "engineering_parameter": "Flat vacuum nozzle pickup zone",
+    "standard_ems_spec": ">=3.5 x 3.5 mm (rec. 4.0 x 4.0 mm)",
+    "automotive_precision_spec": "Unbroken center datum free of vents",
+    "verification_method": "Automated optical centering",
+    "referenced_standard": "IPC-A-610",
+    "canonical_source_url": "https://szsyezhixing.com/guides/emi-shield-can-coplanarity-smt-dfm-checklist/"
+  },
+  {
+    "parameter_id": "PKG-01",
+    "category": "Packaging",
+    "engineering_parameter": "Carrier tape width options",
+    "standard_ems_spec": "12 / 16 / 24 / 32 / 44 / 56 mm",
+    "automotive_precision_spec": "330 mm ESD reel + barcode lot traceability",
+    "verification_method": "Optical pocket projector",
+    "referenced_standard": "EIA-481-D",
+    "canonical_source_url": "https://szsyezhixing.com/eia-481-smt-carrier-tape-reel-packaging-standards/"
+  },
+  {
+    "parameter_id": "PKG-02",
+    "category": "Packaging",
+    "engineering_parameter": "Lateral pocket clearance (A0 / B0)",
+    "standard_ems_spec": "Nominal shield + 0.20 - 0.35 mm",
+    "automotive_precision_spec": "Shoulder-pedestal foot suspension",
+    "verification_method": "Pin gauge + 2.5D CMM",
+    "referenced_standard": "EIA-481-D",
+    "canonical_source_url": "https://szsyezhixing.com/eia-481-smt-carrier-tape-reel-packaging-standards/"
+  },
+  {
+    "parameter_id": "PKG-03",
+    "category": "Packaging",
+    "engineering_parameter": "Cover-tape heat-seal peel force",
+    "standard_ems_spec": "0.20 - 0.70 N (165-185 C seal)",
+    "automotive_precision_spec": "Leader and trailer check per reel at 300 mm/min",
+    "verification_method": "Digital peel-strength tester",
+    "referenced_standard": "EIA-481-D",
+    "canonical_source_url": "https://szsyezhixing.com/eia-481-smt-carrier-tape-reel-packaging-standards/"
+  },
+  {
+    "parameter_id": "PKG-04",
+    "category": "Packaging",
+    "engineering_parameter": "ESD polymer resistivity & flame rating",
+    "standard_ems_spec": "10^6 - 10^9 Ohm/sq (<10^6 opt.)",
+    "automotive_precision_spec": "UL 94V-0 dielectric liners + 4A desiccant + HIC",
+    "verification_method": "Surface resistivity meter",
+    "referenced_standard": "UL 94V-0 / ANSI-ESD",
+    "canonical_source_url": "https://szsyezhixing.com/eia-481-smt-carrier-tape-reel-packaging-standards/"
+  }
+]
